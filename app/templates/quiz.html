@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-semibold mb-4">Security Awareness Quiz</h2>
+{% if not submitted %}
+<form method="post" action="/quiz/{{quiz_id}}/submit" class="bg-white p-6 rounded shadow">
+  <label class="block mb-2">Your name</label>
+  <input name="username" class="border p-2 mb-4 w-full" required>
+  {% for it in items %}
+    <div class="mb-4">
+      <div class="font-medium mb-2">{{ loop.index }}. {{ it.q }}</div>
+      {% for opt in it.options %}
+        <label class="block">
+          <input type="radio" name="q{{ loop.parent.index0 }}" value="{{ loop.index0 }}" required> {{ opt }}
+        </label>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button class="px-4 py-2 bg-green-600 text-white rounded">Submit</button>
+</form>
+{% else %}
+<div class="bg-white p-6 rounded shadow">
+  <div class="text-lg font-semibold">Score: {{ score }} / {{ items|length }}</div>
+  <ul class="mt-4 space-y-3">
+    {% for d in details %}
+      <li class="p-3 border rounded {% if d.ok %}bg-green-50{% else %}bg-red-50{% endif %}">
+        <div class="font-medium">{{ loop.index }}. {{ d.q }}</div>
+        <div class="text-sm">Your answer index: {{ d.your }} | Correct index: {{ d.correct }}</div>
+        <div class="text-sm text-gray-600">Explanation: {{ d.explain }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

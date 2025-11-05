@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+sqlmodel
+google-generativeai
+python-docx
+pdfminer.six
+textract
+pydantic

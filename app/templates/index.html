@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Policy AI Suite — Dashboard</h1>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="p-4 bg-white rounded shadow">
+    <div class="text-sm text-gray-500">Policies</div>
+    <div class="text-3xl font-bold">{{ policies }}</div>
+  </div>
+  <div class="p-4 bg-white rounded shadow">
+    <div class="text-sm text-gray-500">Gaps</div>
+    <div class="text-3xl font-bold">{{ gaps }}</div>
+  </div>
+  <div class="p-4 bg-white rounded shadow">
+    <div class="text-sm text-gray-500">Quizzes</div>
+    <div class="text-3xl font-bold">{{ quizzes }}</div>
+  </div>
+</div>
+<p class="mt-6 text-gray-600">
+  • Upload chính sách để AI phân tích & phát hiện gap • Sinh quiz nhận thức dựa trên gap • Xuất báo cáo Markdown
+</p>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-semibold mb-4">Coverage & Gaps</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="font-medium mb-2">Coverage by Domain</h3>
+    <canvas id="coverage"></canvas>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <h3 class="font-medium mb-2">Suggested Policies</h3>
+    <ul class="list-disc ml-5">
+      {% for g in gaps %}
+      <li class="mb-3">
+        <span class="font-semibold">{{ g.risk }}</span> — {{ g.reason }}<br>
+        <span class="text-sm text-gray-600">Suggest: {{ g.suggested_policy_title }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="bg-white p-4 rounded shadow mt-6">
+  <h3 class="font-medium mb-2">Extracted Policies</h3>
+  <ul class="list-disc ml-5">
+  {% for p in policies %}
+    <li><span class="font-semibold">{{ p.title }}</span> — {{ p.summary }}</li>
+  {% endfor %}
+  </ul>
+</div>
+
+<script>
+  const ctx = document.getElementById('coverage');
+  new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: {{ coverage_labels|safe }},
+      datasets: [{ label: 'Coverage %', data: {{ coverage_values|safe }} }]
+    },
+    options: { scales: { r: { suggestedMin: 0, suggestedMax: 100 } } }
+  });
+</script>
+{% endblock %}
